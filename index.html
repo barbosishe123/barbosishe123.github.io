@@ -1456,9 +1456,108 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
   .final-message__action{margin-top:8px}
   .final-message__btn{min-height:46px;padding:10px 30px}
 }
+/* ── Живые анимации для телефона ─────────────────────────── */
+.tap-ripple{
+  position:absolute;
+  z-index:0;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,247,216,.62) 0%,rgba(255,224,160,.26) 48%,rgba(255,224,160,0) 72%);
+  transform:translate(-50%,-50%) scale(.18);
+  opacity:.7;
+  mix-blend-mode:screen;
+  animation:tapRipple .6s ease-out forwards;
+}
+@keyframes tapRipple{
+  to{transform:translate(-50%,-50%) scale(1);opacity:0}
+}
+.option{position:relative;overflow:hidden}
+.option > *{position:relative;z-index:1}
+.btn > .tap-ripple,.option > .tap-ripple{position:absolute;z-index:0}
+
+body.has-touch .stage.is-question .q-title{animation:mobileQIn .5s var(--soft-ease) backwards}
+body.has-touch .stage.is-question .options .option{animation:mobileOptionIn .58s cubic-bezier(.2,.8,.2,1) backwards}
+body.has-touch .stage.is-question .options .option:nth-child(1){animation-delay:.04s}
+body.has-touch .stage.is-question .options .option:nth-child(2){animation-delay:.1s}
+body.has-touch .stage.is-question .options .option:nth-child(3){animation-delay:.16s}
+body.has-touch .stage.is-question .options .option:nth-child(4){animation-delay:.22s}
+body.has-touch .stage.is-question .options .option:nth-child(5){animation-delay:.28s}
+body.has-touch .stage.is-question .options .option:nth-child(6){animation-delay:.34s}
+@keyframes mobileQIn{
+  from{opacity:0;transform:translateY(9px)}
+}
+@keyframes mobileOptionIn{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+}
+body.has-touch .stage.is-question .options .option.is-wrong{animation:mobileWrongFlash .6s ease both}
+@keyframes mobileWrongFlash{
+  0%{background-color:var(--opt-bg);border-color:var(--opt-border);box-shadow:var(--opt-shadow);transform:translateX(0)}
+  10%{background-color:rgba(230,57,70,.32);border-color:var(--error);box-shadow:0 0 0 1px rgba(230,57,70,.34),0 0 34px rgba(230,57,70,.26);transform:translateX(-6px) rotate(-.5deg)}
+  22%{transform:translateX(6px) rotate(.5deg)}
+  34%{transform:translateX(-5px)}
+  46%{transform:translateX(4px)}
+  58%{transform:translateX(0)}
+  76%{background-color:rgba(230,57,70,.16);border-color:rgba(230,57,70,.72);box-shadow:0 0 0 1px rgba(230,57,70,.16),0 0 18px rgba(230,57,70,.1)}
+  100%{background-color:var(--opt-bg);border-color:var(--opt-border);box-shadow:var(--opt-shadow);transform:translateX(0)}
+}
+body.has-touch .btn:active,
+body.has-touch .option:active{transform:scale(.97);transition-duration:.12s}
+body.has-touch .mute-btn:active{transform:scale(.94);transition-duration:.12s}
+body.has-touch .btn--gold::before{animation:mobileBtnSheen 5.8s ease-in-out infinite}
+@keyframes mobileBtnSheen{
+  0%,64%{opacity:.25;transform:translateX(-18%)}
+  76%{opacity:.52;transform:translateX(8%)}
+  90%,100%{opacity:.25;transform:translateX(-18%)}
+}
+body.has-touch .act2.is-active .game-hud{animation:mobileHudIn .65s cubic-bezier(.2,.8,.2,1) .05s backwards}
+body.has-touch .act2.is-active .game-compass{animation:mobileCompassIn .65s cubic-bezier(.2,.8,.2,1) .12s backwards}
+body.has-touch .act2.is-active .game-joystick{animation:mobileJoyIn .65s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes mobileHudIn{
+  from{opacity:0;transform:translateX(-50%) translateY(-10px)}
+}
+@keyframes mobileCompassIn{
+  from{opacity:0;transform:translateX(12px) scale(.92)}
+}
+@keyframes mobileJoyIn{
+  from{transform:translateY(12px) scale(.92)}
+}
+body.has-touch .ornament__star,
+body.has-touch .final-message__crown svg{animation:mobileStarFloat 4.4s ease-in-out infinite}
+@keyframes mobileStarFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-3px) rotate(9deg)}
+}
+body.has-touch .reward.is-visible::before{animation:mobileRewardGlow 3.6s ease-in-out infinite}
+@keyframes mobileRewardGlow{
+  0%,100%{opacity:.7}
+  50%{opacity:1}
+}
+body.has-touch .act3.is-active .finale-title{animation:mobileFinaleTitle 6.5s ease-in-out 2.1s infinite}
+@keyframes mobileFinaleTitle{
+  0%,100%{transform:translateX(-50%) translateY(0) scale(1)}
+  50%{transform:translateX(-50%) translateY(-3px) scale(1.006)}
+}
+
 @media (prefers-reduced-motion:reduce){
   .hug-btn,.hug-btn-slot::before{animation:none}
   .act,.act-veil,.game-hint,.hug-btn-slot,.act2.is-near .hug-btn-slot,.finale-title,.act3-footer{transition-duration:.01s !important;transition-delay:0s !important}
+  .tap-ripple{display:none!important}
+  body.has-touch .stage.is-question .q-title,
+  body.has-touch .stage.is-question .options .option:not(.is-wrong),
+  body.has-touch .btn--gold::before,
+  body.has-touch .act2.is-active .game-hud,
+  body.has-touch .act2.is-active .game-compass,
+  body.has-touch .act2.is-active .game-joystick,
+  body.has-touch .ornament__star,
+  body.has-touch .final-message__crown svg,
+  body.has-touch .reward.is-visible::before,
+  body.has-touch .act3.is-active .finale-title{animation:none!important}
+  body.has-touch .stage.is-question .options .option.is-wrong{animation:wrongFlash .55s ease both!important}
+  body.has-touch .btn:active,
+  body.has-touch .option:active,
+  body.has-touch .mute-btn:active{transform:none!important}
 }
 </style>
 </head>
@@ -1717,6 +1816,49 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
   const snowCanvas = document.getElementById('snow');
   const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ── Тактильная отдача и мягкий отклик на касание ──────── */
+  const Haptics = (() => {
+    const supported = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+    const buzz = (pattern) => {
+      if (!supported) return;
+      try { navigator.vibrate(pattern); } catch (error) {}
+    };
+    return {
+      tap() { buzz(20); },
+      reveal() { buzz([45, 25, 80]); },
+      correct() { buzz([55, 30, 85]); },
+      wrong() { buzz([100, 35, 140]); },
+      hug() { buzz([65, 35, 105]); },
+      big() { buzz([85, 40, 125]); }
+    };
+  })();
+  window.Haptics = Haptics;
+
+  (() => {
+    document.addEventListener('pointerdown', (event) => {
+      const pointer = event.pointerType;
+      if (pointer !== 'touch' && pointer !== 'pen') return;
+      const target = event.target && event.target.closest ? event.target.closest('.btn, .option, .mute-btn') : null;
+      if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+
+      Haptics.tap();
+      if (reduceMotion || !target.matches('.btn, .option')) return;
+
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ripple = document.createElement('span');
+      ripple.className = 'tap-ripple';
+      const size = Math.max(rect.width, rect.height) * 1.75;
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left = (event.clientX - rect.left) + 'px';
+      ripple.style.top = (event.clientY - rect.top) + 'px';
+      target.appendChild(ripple);
+      const cleanup = () => { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); };
+      ripple.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 800);
+    }, { passive: true });
+  })();
   let snowW = 0, snowH = 0, snowDpr = 1;
   let snowflakes = [];
   let snowTarget = 1, snowCurrent = 1;
@@ -2190,9 +2332,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
         lastWrongSound = now;
       }
       flashWrongCard(btn);
-      if (typeof navigator.vibrate === 'function') {
-        try { navigator.vibrate(40); } catch (error) {}
-      }
+      Haptics.wrong();
     }
   }
 
@@ -2204,6 +2344,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
     state.phase = 'reveal';
     state.busy = true;
 
+    Haptics.correct();
     Sfx.correct();
     optionsEl.classList.add('is-locked');
     Array.from(optionsEl.children).forEach((option) => { option.disabled = true; });
@@ -2270,6 +2411,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
 
   function handleStart() {
     if (state.phase !== 'intro') return;
+    Haptics.reveal();
     state.phase = 'closing-intro';
     startBtn.disabled = true;
     Sfx.start();
@@ -2292,6 +2434,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
 
   function handleContinue() {
     if (state.phase !== 'final-intro' || continueBtn.disabled) return;
+    Haptics.reveal();
     state.phase = 'final-transition';
     continueBtn.disabled = true;
     finalIntroLayer.classList.remove('is-ready');
@@ -2330,6 +2473,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
   'use strict';
 
   const TAU = Math.PI * 2;
+  const Haptics = window.Haptics || { tap() {}, reveal() {}, correct() {}, wrong() {}, hug() {}, big() {} };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -4637,6 +4781,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
 
     function startHug() {
       if (state !== 'near') return;
+      Haptics.hug();
       state = 'hugging';
       hugT = 0;
       hugLeave = false;
@@ -6192,6 +6337,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
 
   function beginAct2FromAct1() {
     if (chapter !== 'act1' || !toAct2Btn) return;
+    Haptics.reveal();
     chapter = 'to-act2';
     toAct2Btn.disabled = true;
     if (document.fonts && document.fonts.load) {
@@ -6249,6 +6395,7 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
       setHidden(act3, false);
       act3.classList.add('is-active');
       body.classList.add('is-act3');
+      Haptics.big();
       Finale.start();
       act3.focus({ preventScroll: true });
 
