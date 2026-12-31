@@ -1477,21 +1477,37 @@ body.has-touch .act2.is-leaving .game-joystick{opacity:.18;pointer-events:none}
 .option > *{position:relative;z-index:1}
 .btn > .tap-ripple,.option > .tap-ripple{position:absolute;z-index:0}
 
-body.has-touch .stage.is-question .q-title{animation:mobileQIn .5s var(--soft-ease) backwards}
-body.has-touch .stage.is-question .options .option{animation:mobileOptionIn .58s cubic-bezier(.2,.8,.2,1) backwards}
-body.has-touch .stage.is-question .options .option:nth-child(1){animation-delay:.04s}
-body.has-touch .stage.is-question .options .option:nth-child(2){animation-delay:.1s}
-body.has-touch .stage.is-question .options .option:nth-child(3){animation-delay:.16s}
-body.has-touch .stage.is-question .options .option:nth-child(4){animation-delay:.22s}
-body.has-touch .stage.is-question .options .option:nth-child(5){animation-delay:.28s}
-body.has-touch .stage.is-question .options .option:nth-child(6){animation-delay:.34s}
+/* золотое переливание на заголовках */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .paper-text{
+    background-size:230% 100%;
+    background-position:0% 50%;
+    animation:goldShimmer 9s ease-in-out infinite;
+  }
+  .stage.is-intro .intro .title.paper-text{
+    animation:introRise .9s var(--soft-ease) .2s backwards, goldShimmer 9s ease-in-out .2s infinite;
+  }
+}
+@keyframes goldShimmer{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+.stage.is-question .q-title{animation:mobileQIn .5s var(--soft-ease) backwards}
+.stage.is-question .options .option{animation:mobileOptionIn .62s cubic-bezier(.2,.8,.2,1) backwards}
+.stage.is-question .options .option:nth-child(1){animation-delay:.04s}
+.stage.is-question .options .option:nth-child(2){animation-delay:.1s}
+.stage.is-question .options .option:nth-child(3){animation-delay:.16s}
+.stage.is-question .options .option:nth-child(4){animation-delay:.22s}
+.stage.is-question .options .option:nth-child(5){animation-delay:.28s}
+.stage.is-question .options .option:nth-child(6){animation-delay:.34s}
 @keyframes mobileQIn{
   from{opacity:0;transform:translateY(9px)}
 }
 @keyframes mobileOptionIn{
-  from{opacity:0;transform:translateY(14px) scale(.985)}
+  from{opacity:0;transform:translateY(18px) scale(.97)}
 }
-body.has-touch .stage.is-question .options .option.is-wrong{animation:mobileWrongFlash .6s ease both}
+.stage.is-question .options .option.is-wrong{animation:mobileWrongFlash .6s ease both}
 @keyframes mobileWrongFlash{
   0%{background-color:var(--opt-bg);border-color:var(--opt-border);box-shadow:var(--opt-shadow);transform:translateX(0)}
   10%{background-color:rgba(230,57,70,.32);border-color:var(--error);box-shadow:0 0 0 1px rgba(230,57,70,.34),0 0 34px rgba(230,57,70,.26);transform:translateX(-6px) rotate(-.5deg)}
@@ -1502,18 +1518,18 @@ body.has-touch .stage.is-question .options .option.is-wrong{animation:mobileWron
   76%{background-color:rgba(230,57,70,.16);border-color:rgba(230,57,70,.72);box-shadow:0 0 0 1px rgba(230,57,70,.16),0 0 18px rgba(230,57,70,.1)}
   100%{background-color:var(--opt-bg);border-color:var(--opt-border);box-shadow:var(--opt-shadow);transform:translateX(0)}
 }
-body.has-touch .btn:active,
-body.has-touch .option:active{transform:scale(.97);transition-duration:.12s}
-body.has-touch .mute-btn:active{transform:scale(.94);transition-duration:.12s}
-body.has-touch .btn--gold::before{animation:mobileBtnSheen 5.8s ease-in-out infinite}
+.btn:active,
+.option:active{transform:scale(.97);transition-duration:.12s}
+.mute-btn:active{transform:scale(.94);transition-duration:.12s}
+.btn--gold::before{animation:mobileBtnSheen 5s ease-in-out infinite}
 @keyframes mobileBtnSheen{
   0%,64%{opacity:.25;transform:translateX(-18%)}
-  76%{opacity:.52;transform:translateX(8%)}
+  76%{opacity:.64;transform:translateX(8%)}
   90%,100%{opacity:.25;transform:translateX(-18%)}
 }
-body.has-touch .act2.is-active .game-hud{animation:mobileHudIn .65s cubic-bezier(.2,.8,.2,1) .05s backwards}
-body.has-touch .act2.is-active .game-compass{animation:mobileCompassIn .65s cubic-bezier(.2,.8,.2,1) .12s backwards}
-body.has-touch .act2.is-active .game-joystick{animation:mobileJoyIn .65s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.act2.is-active .game-hud{animation:mobileHudIn .65s cubic-bezier(.2,.8,.2,1) .05s backwards}
+.act2.is-active .game-compass{animation:mobileCompassIn .65s cubic-bezier(.2,.8,.2,1) .12s backwards}
+.act2.is-active .game-joystick{animation:mobileJoyIn .65s cubic-bezier(.2,.8,.2,1) .3s backwards}
 @keyframes mobileHudIn{
   from{opacity:0;transform:translateX(-50%) translateY(-10px)}
 }
@@ -1523,18 +1539,18 @@ body.has-touch .act2.is-active .game-joystick{animation:mobileJoyIn .65s cubic-b
 @keyframes mobileJoyIn{
   from{transform:translateY(12px) scale(.92)}
 }
-body.has-touch .ornament__star,
-body.has-touch .final-message__crown svg{animation:mobileStarFloat 4.4s ease-in-out infinite}
+.ornament__star,
+.final-message__crown svg{animation:mobileStarFloat 4.4s ease-in-out infinite}
 @keyframes mobileStarFloat{
   0%,100%{transform:translateY(0) rotate(0)}
   50%{transform:translateY(-3px) rotate(9deg)}
 }
-body.has-touch .reward.is-visible::before{animation:mobileRewardGlow 3.6s ease-in-out infinite}
+.reward.is-visible::before{animation:mobileRewardGlow 3.6s ease-in-out infinite}
 @keyframes mobileRewardGlow{
   0%,100%{opacity:.7}
   50%{opacity:1}
 }
-body.has-touch .act3.is-active .finale-title{animation:mobileFinaleTitle 6.5s ease-in-out 2.1s infinite}
+.act3.is-active .finale-title{animation:mobileFinaleTitle 6.5s ease-in-out 2.1s infinite}
 @keyframes mobileFinaleTitle{
   0%,100%{transform:translateX(-50%) translateY(0) scale(1)}
   50%{transform:translateX(-50%) translateY(-3px) scale(1.006)}
@@ -1543,21 +1559,6 @@ body.has-touch .act3.is-active .finale-title{animation:mobileFinaleTitle 6.5s ea
 @media (prefers-reduced-motion:reduce){
   .hug-btn,.hug-btn-slot::before{animation:none}
   .act,.act-veil,.game-hint,.hug-btn-slot,.act2.is-near .hug-btn-slot,.finale-title,.act3-footer{transition-duration:.01s !important;transition-delay:0s !important}
-  .tap-ripple{display:none!important}
-  body.has-touch .stage.is-question .q-title,
-  body.has-touch .stage.is-question .options .option:not(.is-wrong),
-  body.has-touch .btn--gold::before,
-  body.has-touch .act2.is-active .game-hud,
-  body.has-touch .act2.is-active .game-compass,
-  body.has-touch .act2.is-active .game-joystick,
-  body.has-touch .ornament__star,
-  body.has-touch .final-message__crown svg,
-  body.has-touch .reward.is-visible::before,
-  body.has-touch .act3.is-active .finale-title{animation:none!important}
-  body.has-touch .stage.is-question .options .option.is-wrong{animation:wrongFlash .55s ease both!important}
-  body.has-touch .btn:active,
-  body.has-touch .option:active,
-  body.has-touch .mute-btn:active{transform:none!important}
 }
 </style>
 </head>
@@ -1836,12 +1837,14 @@ body.has-touch .act3.is-active .finale-title{animation:mobileFinaleTitle 6.5s ea
 
   (() => {
     document.addEventListener('pointerdown', (event) => {
-      const pointer = event.pointerType;
-      if (pointer !== 'touch' && pointer !== 'pen') return;
+      const pointer = event.pointerType || '';
+      const touchLike = pointer === 'touch' || pointer === 'pen' || pointer === '';
+      if (!touchLike && event.button !== 0) return;
+      if (touchLike) document.body.classList.add('has-touch');
       const target = event.target && event.target.closest ? event.target.closest('.btn, .option, .mute-btn') : null;
       if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
 
-      Haptics.tap();
+      if (touchLike) Haptics.tap();
       if (reduceMotion || !target.matches('.btn, .option')) return;
 
       const rect = target.getBoundingClientRect();
